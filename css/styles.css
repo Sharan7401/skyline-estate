@@ -330,7 +330,6 @@ button {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
 }
 
 .hero-canvas-layer {
@@ -352,12 +351,8 @@ button {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(
-    to bottom,
-    rgba(11, 11, 11, 0.35) 0%,
-    rgba(11, 11, 11, 0.15) 40%,
-    rgba(11, 11, 11, 0.65) 100%
-  );
+  background: linear-gradient(180deg, rgb(20, 16, 12) 0%, transparent 38%, transparent 55%, rgb(20, 16, 12) 100%);
+  opacity: 0.55;
   pointer-events: none;
 }
 
@@ -365,27 +360,50 @@ button {
   position: relative;
   z-index: 3;
   width: 100%;
-  padding-bottom: 28px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 132px;
+  padding-bottom: 36px;
 }
 
-.hero-top-copy {
-  max-width: 620px;
-  margin-bottom: 28px;
+.hero-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
 }
 
 .hero-h1 {
+  max-width: 440px;
   font-size: 22px;
   font-weight: 400;
   line-height: 1.3em;
   letter-spacing: -0.01em;
   color: var(--text-light);
-  margin-bottom: 12px;
+}
+
+.hero-aside {
+  max-width: 300px;
 }
 
 .hero-sub {
-  font-size: 16px;
-  color: rgba(244, 244, 242, 0.8);
-  margin-bottom: 24px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(244, 244, 242, 0.85);
+  margin-bottom: 18px;
+}
+
+.btn-ghost-light {
+  background-color: transparent;
+  color: var(--text-light);
+  border: 1px solid rgba(244, 244, 242, 0.35);
+}
+
+.btn-ghost-light:hover {
+  border-color: var(--text-light);
+  background-color: rgba(244, 244, 242, 0.08);
 }
 
 .hero-wordmark {
@@ -454,11 +472,17 @@ button {
   gap: 56px;
 }
 
+.tower-image-media {
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
 .tower-image-wrap img {
   width: 100%;
   border-radius: var(--radius-sm);
   aspect-ratio: 16 / 10;
   object-fit: cover;
+  will-change: transform;
 }
 
 .image-caption {
@@ -796,12 +820,18 @@ button {
   flex-direction: column;
 }
 
+.amenity-card-media {
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  margin-bottom: 24px;
+}
+
 .amenity-card img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--radius-sm);
-  margin-bottom: 24px;
+  will-change: transform;
 }
 
 .amenity-meta-row {
@@ -843,6 +873,7 @@ button {
 .service-row {
   padding: 36px 0 48px;
   border-top: 1px solid var(--border-light);
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
 .service-row:last-child {
@@ -1444,6 +1475,14 @@ textarea.form-control {
   :root {
     --container-pad: 20px;
     --section-pad: 72px;
+  }
+  .hero-content {
+    padding-top: 108px;
+    padding-bottom: 24px;
+  }
+  .hero-top-row {
+    flex-direction: column;
+    gap: 16px;
   }
   .nav-links,
   .header-actions .btn {

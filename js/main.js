@@ -25,12 +25,12 @@
     });
   }
 
-  // 2. Hero Scroll Sequence (33 frames)
+  // 2. Hero Scroll Sequence (75 frames: 0 = dense cloud poster, 1..74 = cloud-parting + descent)
   const heroWrapper = document.querySelector(".hero-wrapper");
   const heroCanvas = document.getElementById("hero-sequence-canvas");
   if (heroWrapper && heroCanvas) {
     const ctx = heroCanvas.getContext("2d");
-    const frameCount = 33;
+    const frameCount = 75;
     const frames = [];
     let currentFrame = 0;
 
@@ -63,12 +63,14 @@
       ctx.drawImage(img, dx, dy, dw, dh);
     }
 
-    for (let i = 1; i <= frameCount; i++) {
+    for (let i = 0; i < frameCount; i++) {
       const img = new Image();
-      const num = String(i).padStart(2, "0");
-      img.src = `assets/images/hero-seq/frame-${num}.jpg`;
-      if (i === 1) {
+      if (i === 0) {
+        img.src = "assets/images/hero-fallback.jpg";
         img.onload = () => drawFrame(0);
+      } else {
+        const num = String(i).padStart(2, "0");
+        img.src = `assets/images/hero-seq/frame-${num}.jpg`;
       }
       frames.push(img);
     }
@@ -91,6 +93,38 @@
       },
       { passive: true }
     );
+  }
+
+  // 2b. Scroll-driven image parallax scale & service row focus
+  const scaleImgs = document.querySelectorAll("[data-scroll-scale]");
+  const serviceRows = document.querySelectorAll(".service-row");
+
+  function updateScrollEffects() {
+    const vh = window.innerHeight;
+    scaleImgs.forEach((img) => {
+      const rect = img.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > vh) return;
+      const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+      const maxScale = parseFloat(img.dataset.scrollScale) || 1.12;
+      const scale = maxScale - progress * (maxScale - 1);
+      img.style.transform = `scale(${scale.toFixed(4)})`;
+    });
+
+    serviceRows.forEach((row) => {
+      const rect = row.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const dist = Math.abs(center - vh * 0.52);
+      const t = Math.min(1, Math.max(0, 1 - dist / (vh * 0.65)));
+      const opacity = 0.3 + t * 0.7;
+      const scale = 0.96 + t * 0.04;
+      row.style.opacity = opacity.toFixed(3);
+      row.style.transform = `scale(${scale.toFixed(4)})`;
+    });
+  }
+
+  if (scaleImgs.length > 0 || serviceRows.length > 0) {
+    updateScrollEffects();
+    window.addEventListener("scroll", () => requestAnimationFrame(updateScrollEffects), { passive: true });
   }
 
   // 3. Scroll-Reveal Headings
