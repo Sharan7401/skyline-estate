@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyline Residences | Private homes above Brickell Bay</title>
+  <meta name="description" content="Fifty two floors and one hundred and eight private residences above Brickell Bay, Miami. Every home faces the water." />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand-wordmark" aria-label="Skyline home">skyline</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#tower">The tower</a>
+        <a href="residences/">Residences</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#location">Location</a>
+      </nav>
+      <div class="header-actions">
+        <a href="contact/" class="btn btn-light">Schedule a viewing</a>
+        <button class="mobile-menu-btn" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#tower">The tower</a>
+    <a href="residences/">Residences</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#location">Location</a>
+    <a href="contact/">Schedule a viewing</a>
+  </div>
+
+  <!-- 1. Hero / Introduction -->
+  <section class="hero-wrapper" id="top">
+    <div class="hero-sticky">
+      <div class="hero-canvas-layer">
+        <img src="assets/images/hero-fallback.jpg" alt="Skyline tower rising above Brickell Bay" />
+        <canvas id="hero-sequence-canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="hero-gradient"></div>
+      <div class="container hero-content">
+        <div class="hero-top-copy">
+          <h1 class="hero-h1">Private residences above Brickell Bay, shaped around privacy, service and the quiet that a city rarely gives.</h1>
+          <p class="hero-sub">Fifty two floors and one hundred and eight homes. Every one of them faces the water.</p>
+          <a href="#residences" class="btn btn-light">Choose your residence</a>
+        </div>
+        <div class="hero-wordmark" aria-hidden="true">skyline</div>
+        <div class="hero-bottom-bar">
+          <div>1200 Brickell Bay Drive, Miami</div>
+          <div class="hero-scroll-hint">
+            <span class="scroll-track"><span class="scroll-thumb"></span></span>
+            <span>Scroll to rise with the tower</span>
+          </div>
+          <div class="hero-bottom-right">Handover spring 2028</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The Tower -->
+  <section class="section-light" id="tower">
+    <div class="container">
+      <div class="tower-header">
+        <div class="eyebrow">The tower</div>
+        <h2 class="h2-display" data-reveal-heading>Skyline is a residence for people who measure luxury in light, silence and time, not in square feet.</h2>
+      </div>
+      <div class="tower-media-grid">
+        <div class="tower-image-wrap">
+          <img src="assets/images/tower-terraces.jpg" alt="Curved terraces, south facade" loading="lazy" />
+          <div class="image-caption">Curved terraces, south facade</div>
+        </div>
+        <div class="tower-details">
+          <p class="tower-body">Designed by a studio known for quiet buildings, Skyline rises fifty two floors from a landscaped podium on Brickell Bay. Floor to ceiling glass, deep terraces and a private arrival court keep the city close and the noise far away.</p>
+          <div class="tower-stats">
+            <div class="tower-stat-row">
+              <div class="stat-number">52</div>
+              <div class="tower-stat-label">Floors above Brickell Bay</div>
+            </div>
+            <div class="tower-stat-row">
+              <div class="stat-number">108</div>
+              <div class="tower-stat-label">Private residences, never more than three on a floor</div>
+            </div>
+            <div class="tower-stat-row">
+              <div class="stat-number">2028</div>
+              <div class="tower-stat-label">Expected handover, spring</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Residences -->
+  <section class="section-dark" id="residences">
+    <div class="container">
+      <div class="section-header-split">
+        <div>
+          <div class="eyebrow">Residences</div>
+          <h2 class="h2-display" data-reveal-heading>Four ways to live above the bay</h2>
+        </div>
+        <p class="lead">From a one bedroom pied à terre to a full floor penthouse, every residence has a private lift lobby and a terrace that faces the water.</p>
+      </div>
+
+      <div class="residence-tabs" role="tablist" aria-label="Residence types">
+        <button class="residence-tab is-active" data-residence-tab="bay" role="tab">
+          <span class="tab-num">01</span>
+          <span class="tab-title">Bay Residence</span>
+          <span class="tab-meta">1 bedroom, 990 sq ft · Floors 6 to 20</span>
+        </button>
+        <button class="residence-tab" data-residence-tab="corner" role="tab">
+          <span class="tab-num">02</span>
+          <span class="tab-title">Corner Residence</span>
+          <span class="tab-meta">2 bedrooms, 1,590 sq ft · Floors 21 to 34</span>
+        </button>
+        <button class="residence-tab" data-residence-tab="sky" role="tab">
+          <span class="tab-num">03</span>
+          <span class="tab-title">Sky Residence</span>
+          <span class="tab-meta">3 bedrooms, 2,540 sq ft · Floors 35 to 48</span>
+        </button>
+        <button class="residence-tab" data-residence-tab="penthouse" role="tab">
+          <span class="tab-num">04</span>
+          <span class="tab-title">Penthouse</span>
+          <span class="tab-meta">4 bedrooms, 5,510 sq ft · Floors 49 to 52</span>
+        </button>
+      </div>
+
+      <div class="residence-showcase">
+        <div class="plan-card">
+          <img id="res-plan-img" src="assets/images/plan-bay.jpg" alt="Indicative residence floor plan" />
+          <div class="plan-note">Plans are indicative. Layouts and areas vary by floor.</div>
+        </div>
+        <div class="interior-card">
+          <img id="res-interior-img" src="assets/images/interior-bay.jpg" alt="Residence interior looking over Brickell Bay" />
+        </div>
+      </div>
+
+      <div class="specs-grid">
+        <div class="spec-item">
+          <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M3 7v11m18-7v7M3 14h18M6 14v-3a2 2 0 0 1 2-2h3v5m0-5h5a3 3 0 0 1 3 3v2"/></svg>
+          <div class="spec-value" id="res-spec-bed">1 bedroom</div>
+          <div class="spec-label">Bedrooms</div>
+        </div>
+        <div class="spec-item">
+          <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3Zm2 0V6a2 2 0 0 1 4 0m-2 14v2m8-2v2"/></svg>
+          <div class="spec-value" id="res-spec-bath">1.5 baths</div>
+          <div class="spec-label">Bathrooms</div>
+        </div>
+        <div class="spec-item">
+          <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 10h8v10M12 4v6h8"/></svg>
+          <div class="spec-value" id="res-spec-int">990 sq ft</div>
+          <div class="spec-label">Interior</div>
+        </div>
+        <div class="spec-item">
+          <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M3 19h18M5 19v-7h14v7M9 12V7h6v5"/></svg>
+          <div class="spec-value" id="res-spec-ter">210 sq ft</div>
+          <div class="spec-label">Terrace</div>
+        </div>
+        <div class="spec-item">
+          <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="12" cy="12" r="9"/><path d="M12 7v10m-3-7.5c0-1.1 1.3-2 3-2s3 .9 3 2-1.3 2-3 2-3 .9-3 2 1.3 2 3 2 3-.9 3-2"/></svg>
+          <div class="spec-value" id="res-spec-price">From $1.4M</div>
+          <div class="spec-label">Starting price</div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a id="res-request-plan" href="mailto:viewings@skylineresidences.com?subject=Floor%20plan%20request%3A%20Bay%20Residence" class="btn btn-light">Request this plan</a>
+        <a href="contact/" class="btn btn-outline-dark">Book a private viewing</a>
+        <a href="residences/" class="btn btn-outline-dark">Explore all residences</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Choose Your Floor -->
+  <section class="section-light" id="floors">
+    <div class="container">
+      <div class="section-header-split">
+        <div>
+          <div class="eyebrow">Floor by floor</div>
+          <h2 class="h2-display" data-reveal-heading>Choose your floor</h2>
+        </div>
+        <p class="lead">Skyline is planned in four groups of floors, each with its own residence type and view. Select a band on the tower to see what is available today.</p>
+      </div>
+
+      <div class="floors-grid">
+        <div class="elevation-card">
+          <div class="elevation-diagram">
+            <img src="assets/images/tower-elevation.jpg" alt="Skyline tower elevation diagram" loading="lazy" />
+            <button class="floor-band-btn band-penthouse" data-floor-band="penthouse" aria-label="Floors 49 to 52">
+              <span class="floor-band-box"></span>
+              <span class="floor-band-line"></span>
+              <span class="floor-band-label">Floors 49 to 52</span>
+            </button>
+            <button class="floor-band-btn band-sky is-active" data-floor-band="sky" aria-label="Floors 35 to 48">
+              <span class="floor-band-box"></span>
+              <span class="floor-band-line"></span>
+              <span class="floor-band-label">Floors 35 to 48</span>
+            </button>
+            <button class="floor-band-btn band-corner" data-floor-band="corner" aria-label="Floors 21 to 34">
+              <span class="floor-band-box"></span>
+              <span class="floor-band-line"></span>
+              <span class="floor-band-label">Floors 21 to 34</span>
+            </button>
+            <button class="floor-band-btn band-bay" data-floor-band="bay" aria-label="Floors 6 to 20">
+              <span class="floor-band-box"></span>
+              <span class="floor-band-line"></span>
+              <span class="floor-band-label">Floors 6 to 20</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="floor-info-eyebrow" id="floor-eyebrow">Floors 35 to 48</div>
+          <h3 class="floor-info-title" id="floor-title">The sky floors</h3>
+          <div class="floor-availability">
+            <span class="stat-number" id="floor-avail-num">5</span>
+            <span class="floor-avail-text" id="floor-avail-text">of 28 homes available today</span>
+          </div>
+          <div class="floor-spec-table">
+            <div class="floor-spec-row">
+              <span class="floor-spec-key">Residence</span>
+              <span class="floor-spec-val" id="floor-spec-res">Sky Residence, 3 bedrooms</span>
+            </div>
+            <div class="floor-spec-row">
+              <span class="floor-spec-key">Homes per floor</span>
+              <span class="floor-spec-val" id="floor-spec-per">2</span>
+            </div>
+            <div class="floor-spec-row">
+              <span class="floor-spec-key">Interior</span>
+              <span class="floor-spec-val" id="floor-spec-int">2,540 to 2,700 sq ft</span>
+            </div>
+            <div class="floor-spec-row">
+              <span class="floor-spec-key">Views</span>
+              <span class="floor-spec-val" id="floor-spec-views">Bay and skyline</span>
+            </div>
+            <div class="floor-spec-row">
+              <span class="floor-spec-key">Price</span>
+              <span class="floor-spec-val" id="floor-spec-price">From $4.1M</span>
+            </div>
+          </div>
+          <div class="cta-row">
+            <a href="#viewing" class="btn btn-outline-light">Request availability</a>
+            <a href="residences/" class="btn btn-outline-light">See the floor plans</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Amenities -->
+  <section class="section-dark" id="amenities">
+    <div class="container">
+      <div class="section-header-split">
+        <div>
+          <div class="eyebrow">Amenities</div>
+          <h2 class="h2-display" data-reveal-heading>Forty thousand square feet for slow days</h2>
+        </div>
+        <p class="lead">Four private levels, one arrival court and a team that knows every owner by name. Every space is for residents and their guests only.</p>
+      </div>
+      <div class="amenities-summary">Level 1, arrival court. Level 9, pool deck. Level 10, spa and fitness. Level 51, sky club.</div>
+      <div class="amenities-grid">
+        <article class="amenity-card">
+          <img src="assets/images/amenity-arrival.jpg" alt="Level 1 arrival court under royal palms" loading="lazy" />
+          <div class="amenity-level">Level 1</div>
+          <h3 class="amenity-title">The arrival court</h3>
+          <p class="amenity-desc">A private drive under royal palms, valet at the door, a concierge desk that never closes and a lobby that feels more like a home than a hotel.</p>
+          <div class="amenity-tags">Valet, concierge, package room, owners lounge</div>
+        </article>
+        <article class="amenity-card">
+          <img src="assets/images/amenity-pool.jpg" alt="Level 9 pool deck facing Brickell Bay" loading="lazy" />
+          <div class="amenity-level">Level 9</div>
+          <h3 class="amenity-title">The pool deck</h3>
+          <p class="amenity-desc">A seventy five foot pool facing the bay, shaded cabanas and a bar that opens at noon and closes when the last owner does.</p>
+          <div class="amenity-tags">Bay pool, cabanas, pool bar, sun terrace</div>
+        </article>
+        <article class="amenity-card">
+          <img src="assets/images/amenity-spa.jpg" alt="Level 10 spa and fitness studio" loading="lazy" />
+          <div class="amenity-level">Level 10</div>
+          <h3 class="amenity-title">Spa and fitness</h3>
+          <p class="amenity-desc">Treatment rooms, a hammam and cold plunge, and a fitness studio where every machine looks out over the water.</p>
+          <div class="amenity-tags">Spa, hammam, cold plunge, fitness studio</div>
+        </article>
+        <article class="amenity-card">
+          <img src="assets/images/amenity-sky-club.jpg" alt="Level 51 sky club lounge" loading="lazy" />
+          <div class="amenity-level">Level 51</div>
+          <h3 class="amenity-title">The sky club</h3>
+          <p class="amenity-desc">A residents only lounge, private dining room and wine cellar near the top of the tower, open from breakfast until late.</p>
+          <div class="amenity-tags">Lounge, private dining, wine cellar</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Services -->
+  <section class="section-light" id="services">
+    <div class="container">
+      <div class="section-header-split">
+        <div>
+          <div class="eyebrow">Services</div>
+          <h2 class="h2-display" data-reveal-heading>A hotel team, without the hotel</h2>
+        </div>
+        <p class="lead">Skyline is run by a resident team of thirty four, trained in five star hotels and led by an estate manager who lives on site.</p>
+      </div>
+      <div class="services-list">
+        <div class="service-row">
+          <div class="service-index">(01)</div>
+          <div class="service-title">Concierge, around the clock</div>
+          <div class="service-copy">
+            <strong>Restaurant tables, flights, florists and the small things in between, handled by a team that knows your preferences.</strong>
+            Travel and dining bookings. Florists and gifts. Errands while you are away.
+          </div>
+          <div class="service-thumb"><img src="assets/images/service-concierge.jpg" alt="Concierge service" loading="lazy" /></div>
+        </div>
+        <div class="service-row">
+          <div class="service-index">(02)</div>
+          <div class="service-title">Valet and arrival</div>
+          <div class="service-copy">
+            <strong>Your car waiting at the door, guests met by name and parcels taken up before you are home.</strong>
+            Valet at the arrival court. Guest lists and access. Electric car charging.
+          </div>
+          <div class="service-thumb"><img src="assets/images/amenity-arrival.jpg" alt="Valet and arrival court" loading="lazy" /></div>
+        </div>
+        <div class="service-row">
+          <div class="service-index">(03)</div>
+          <div class="service-title">Housekeeping</div>
+          <div class="service-copy">
+            <strong>Daily, weekly or before you arrive, booked in a few taps and always by the same small team.</strong>
+            Daily or weekly service. Laundry and pressing. Pre arrival preparation.
+          </div>
+          <div class="service-thumb"><img src="assets/images/service-housekeeping.jpg" alt="Housekeeping service" loading="lazy" /></div>
+        </div>
+        <div class="service-row">
+          <div class="service-index">(04)</div>
+          <div class="service-title">In residence dining</div>
+          <div class="service-copy">
+            <strong>Menus from the sky club kitchen, served at your own table on your own terrace.</strong>
+            Sky club menus. Private chef on request. Cellar service.
+          </div>
+          <div class="service-thumb"><img src="assets/images/service-dining.jpg" alt="In residence dining" loading="lazy" /></div>
+        </div>
+        <div class="service-row">
+          <div class="service-index">(05)</div>
+          <div class="service-title">Marina berths</div>
+          <div class="service-copy">
+            <strong>Owner berths at the neighbouring marina, with a team that looks after the boat as well as the home.</strong>
+            Berths by arrangement. Boat handling. Water taxi to Key Biscayne.
+          </div>
+          <div class="service-thumb"><img src="assets/images/service-marina.jpg" alt="Marina berths" loading="lazy" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Location -->
+  <section class="section-dark" id="location">
+    <div class="container">
+      <div class="section-header-split">
+        <div>
+          <div class="eyebrow">Location</div>
+          <h2 class="h2-display" data-reveal-heading>Brickell, at the quiet end of the bay</h2>
+        </div>
+        <p class="lead">Skyline sits on Brickell Bay Drive, a short walk from the financial district and a few minutes from the beaches of Key Biscayne.</p>
+      </div>
+
+      <div class="map-container">
+        <img src="assets/images/location-map.png" alt="Map of Brickell Bay and Miami landmarks" loading="lazy" />
+        <div class="map-pin-skyline">Skyline</div>
+        <div class="map-pin-num" style="top: 10%; left: 61%;">1</div>
+        <div class="map-pin-num" style="top: 6%; left: 58%;">2</div>
+        <div class="map-pin-num" style="top: 84%; left: 74%;">3</div>
+        <div class="map-pin-num" style="top: 18%; left: 26%;">4</div>
+      </div>
+
+      <div class="distances-grid">
+        <div class="distance-tile">
+          <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="12" cy="5" r="2"/><path d="m10 21 2-7 3 3v4m-5-9 2-3 3 2 2-1"/></svg>
+          <div class="distance-time">4 min</div>
+          <div class="distance-place">Brickell City Centre, on foot</div>
+        </div>
+        <div class="distance-tile">
+          <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="12" cy="5" r="2"/><path d="m10 21 2-7 3 3v4m-5-9 2-3 3 2 2-1"/></svg>
+          <div class="distance-time">6 min</div>
+          <div class="distance-place">Mary Brickell Village, on foot</div>
+        </div>
+        <div class="distance-tile">
+          <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="12" cy="12" r="9"/><path d="M11 9.5 12.5 8v8"/></svg>
+          <div class="distance-time">9 min</div>
+          <div class="distance-place">Pérez Art Museum Miami, by car</div>
+        </div>
+        <div class="distance-tile">
+          <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="12" cy="12" r="9"/><path d="M9.5 10a2.5 2.5 0 0 1 5 0c0 2-5 3.5-5 6h5"/></svg>
+          <div class="distance-time">14 min</div>
+          <div class="distance-place">Miami Design District, by car</div>
+        </div>
+        <div class="distance-tile">
+          <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 0 1 14 10c0 1.2-1 2-2 2 1.2 0 2.5.8 2.5 2.2A2.5 2.5 0 0 1 9.5 15"/></svg>
+          <div class="distance-time">16 min</div>
+          <div class="distance-place">Key Biscayne beaches, by car</div>
+        </div>
+        <div class="distance-tile">
+          <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="12" cy="12" r="9"/><path d="M13.5 16V8l-4 5.5h5"/></svg>
+          <div class="distance-time">18 min</div>
+          <div class="distance-place">Miami International Airport, by car</div>
+        </div>
+      </div>
+      <div class="map-attribution">Times are typical outside rush hour. Map data © OpenStreetMap contributors.</div>
+    </div>
+  </section>
+
+  <!-- 8. Design Team -->
+  <section class="section-light" id="design">
+    <div class="container">
+      <div class="design-grid">
+        <div class="design-portrait">
+          <img src="assets/images/elias-varga.jpg" alt="Elias Varga, founding partner, Studio Varga" loading="lazy" />
+          <div class="image-caption">Elias Varga, founding partner, Studio Varga</div>
+        </div>
+        <div>
+          <div class="eyebrow">Design</div>
+          <h2 class="h2-quote" data-reveal-heading>“We drew Skyline from the inside out. Every floor starts with where the light falls at five in the afternoon.”</h2>
+          <div class="partners-list">
+            <div class="partner-row">
+              <div class="partner-left">
+                <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M4 20h16M6 20V7l6-3 6 3v13M10 11h4m-4 4h4"/></svg>
+                <span class="partner-name">Studio Varga</span>
+              </div>
+              <span class="partner-role">Architecture</span>
+            </div>
+            <div class="partner-row">
+              <div class="partner-left">
+                <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 12h16M12 5v14"/></svg>
+                <span class="partner-name">Ode Interiors</span>
+              </div>
+              <span class="partner-role">Interiors</span>
+            </div>
+            <div class="partner-row">
+              <div class="partner-left">
+                <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M12 20V8m0 0c-3 0-5-2-5-4 2 0 5 1 5 4Zm0 0c3 0 5-2 5-4-2 0-5 1-5 4ZM5 20h14"/></svg>
+                <span class="partner-name">Field Office</span>
+              </div>
+              <span class="partner-role">Landscape</span>
+            </div>
+            <div class="partner-row">
+              <div class="partner-left">
+                <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M4 20V9l5-4v15m6 0V5l5 3v12M2 20h20"/></svg>
+                <span class="partner-name">Bayline Partners</span>
+              </div>
+              <span class="partner-role">Development</span>
+            </div>
+            <div class="partner-row">
+              <div class="partner-left">
+                <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M3 10l9-6 9 6v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9Z"/><path d="M9 20v-7h6v7"/></svg>
+                <span class="partner-name">Skyline Sales Gallery</span>
+              </div>
+              <span class="partner-role">Sales</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Voices -->
+  <section class="section-dark" id="voices">
+    <div class="container">
+      <div class="voices-featured">
+        <div class="voices-photo">
+          <img src="assets/images/voices-reading.jpg" alt="Sky Residence reading corner overlooking Miami skyline" loading="lazy" />
+        </div>
+        <div>
+          <div class="eyebrow">Voices</div>
+          <svg class="quote-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4.5-4 5m13-7h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.5-1.5 4.5-4 5"/></svg>
+          <blockquote class="voices-quote-text">We saw eleven towers before Skyline. It was the only one where the sales team talked about light before price.</blockquote>
+          <div class="voices-author">
+            <span class="level-badge">41</span>
+            <span class="lead">Daniel and Marisa K., owners on level 41</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="press-grid">
+        <div>
+          <p class="press-quote">“The most restrained tower on the bay, and all the better for it.”</p>
+          <div class="press-source">Coastal Architecture Review</div>
+        </div>
+        <div>
+          <p class="press-quote">“Floor plans that feel drawn by someone who has actually lived in them.”</p>
+          <div class="press-source">The Residence Journal</div>
+        </div>
+        <div>
+          <p class="press-quote">“Brickell finally has a building that speaks quietly.”</p>
+          <div class="press-source">Miami Living Quarterly</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Private Viewing -->
+  <section class="section-light" id="viewing">
+    <div class="container">
+      <div class="viewing-grid">
+        <div>
+          <div class="eyebrow">Private viewing</div>
+          <h2 class="h2-display" data-reveal-heading>See Skyline in person</h2>
+          <p class="lead" style="margin-top: 20px;">Viewings are private and unhurried, with time in the model residences, on the sky floors and at the sales gallery.</p>
+
+          <div class="contact-info-list">
+            <div class="contact-info-row">
+              <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/></svg>
+              <div>
+                <div class="contact-info-val">1150 Brickell Bay Drive, Miami</div>
+                <div class="contact-info-lbl">Sales gallery</div>
+              </div>
+            </div>
+            <div class="contact-info-row">
+              <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <div>
+                <div class="contact-info-val">Monday to Saturday, 10 am to 6 pm</div>
+                <div class="contact-info-lbl">Hours</div>
+              </div>
+            </div>
+            <div class="contact-info-row">
+              <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+              <div>
+                <div class="contact-info-val"><a href="tel:+13055550142">+1 305 555 0142</a></div>
+                <div class="contact-info-lbl">Call the sales team</div>
+              </div>
+            </div>
+            <div class="contact-info-row">
+              <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>
+              <div>
+                <div class="contact-info-val"><a href="mailto:viewings@skylineresidences.com">viewings@skylineresidences.com</a></div>
+                <div class="contact-info-lbl">Write to the sales team</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="form-card" data-viewing-form>
+          <div class="form-card-header">
+            <div class="form-card-title">Request a viewing</div>
+            <div class="form-card-sub">We reply within one working day</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="home-name">Full name</label>
+            <input class="form-control" id="home-name" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="home-email">Email</label>
+            <input class="form-control" id="home-email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="home-phone">Phone</label>
+            <input class="form-control" id="home-phone" name="phone" type="tel" placeholder="+1 305 000 0000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="home-interest">Interested in</label>
+            <select class="form-control" id="home-interest" name="interest">
+              <option value="Bay Residence">Bay Residence</option>
+              <option value="Corner Residence">Corner Residence</option>
+              <option value="Sky Residence">Sky Residence</option>
+              <option value="Penthouse">Penthouse</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="home-date">Preferred day</label>
+            <input class="form-control" id="home-date" name="date" type="date" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="home-notes">Anything we should know</label>
+            <textarea class="form-control" id="home-notes" name="notes" placeholder="Residence type, floor, timing or questions"></textarea>
+          </div>
+          <button type="submit" class="btn btn-light">Request a private viewing</button>
+          <div class="form-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Your details are only shared with the Skyline sales team.</span>
+          </div>
+          <div class="form-success" role="status">Thank you. The Skyline sales gallery has received your request and will respond within one working day.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Footer -->
+  <footer class="site-footer">
+    <div class="footer-banner" style="background-image: url('assets/images/footer-pool.jpg');">
+      <div class="footer-banner-inner">
+        <div class="eyebrow" style="justify-content: center;">Skyline Residences</div>
+        <h2 class="footer-banner-title">Fifty two floors above the quiet end of the bay</h2>
+        <a href="#top" class="btn btn-outline-dark">Back to the top</a>
+      </div>
+    </div>
+    <div class="container footer-main">
+      <div class="footer-top-row">
+        <div>
+          <div class="brand-wordmark" style="margin-bottom: 10px;">skyline</div>
+          <div style="font-size: 14px; color: var(--text-muted-dark);">1200 Brickell Bay Drive, Miami</div>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#tower">The tower</a>
+          <a href="residences/">Residences</a>
+          <a href="#floors">Floors</a>
+          <a href="#amenities">Amenities</a>
+          <a href="#location">Location</a>
+          <a href="contact/">Viewing</a>
+        </nav>
+        <div class="footer-contact">
+          <a href="tel:+13055550142">+1 305 555 0142</a>
+          <a href="mailto:viewings@skylineresidences.com">viewings@skylineresidences.com</a>
+        </div>
+      </div>
+      <div class="footer-watermark" aria-hidden="true">skyline</div>
+      <div class="footer-bottom">
+        <div>© 2026 Skyline Residences. Renderings and plans are indicative only.</div>
+        <div class="footer-legal-links">
+          <a href="privacy/">Privacy</a>
+          <a href="terms/">Terms</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
