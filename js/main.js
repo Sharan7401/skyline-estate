@@ -4,31 +4,7 @@
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  // 0. Lenis Smooth Scroll synced with GSAP ScrollTrigger
-  let lenis = null;
-  if (typeof Lenis !== "undefined") {
-    lenis = new Lenis({
-      lerp: 0.12,
-      smoothWheel: true,
-      wheelMultiplier: 1.15,
-    });
-
-    if (hasGSAP) {
-      lenis.on("scroll", ScrollTrigger.update);
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(0);
-    } else {
-      function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
-    }
-  }
-
-  // Smooth anchor links
+  // Smooth anchor links (native smooth scroll)
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (e) => {
       const id = anchor.getAttribute("href");
@@ -36,19 +12,21 @@
       const target = document.querySelector(id);
       if (target) {
         e.preventDefault();
-        if (lenis) {
-          lenis.scrollTo(target, { duration: 1.2 });
-        } else {
-          target.scrollIntoView({ behavior: "smooth" });
-        }
+        target.scrollIntoView({ behavior: "smooth" });
       }
     });
   });
 
-  // 1. Header Scroll State & Mobile Drawer
+  // 1. Header Scroll State & Mobile Drawer (zero-reflow cached threshold)
   const header = document.querySelector(".site-header");
   const heroWrapper = document.querySelector(".hero-wrapper");
   const isHome = document.body.dataset.page === "home";
+  let headerSolidThreshold = 0;
+
+  function computeHeaderThreshold() {
+    if (!heroWrapper || !header) return;
+    headerSolidThreshold = Math.max(0, heroWrapper.offsetHeight - header.offsetHeight - 1);
+  }
 
   function updateHeader() {
     if (!header) return;
@@ -56,20 +34,15 @@
       header.classList.add("is-solid");
       return;
     }
-    const rect = heroWrapper.getBoundingClientRect();
-    if (rect.bottom <= header.offsetHeight + 1) {
+    if (window.scrollY >= headerSolidThreshold) {
       header.classList.add("is-solid");
     } else {
       header.classList.remove("is-solid");
     }
   }
+
+  computeHeaderThreshold();
   updateHeader();
-  if (lenis) {
-    lenis.on("scroll", updateHeader);
-  } else {
-    window.addEventListener("scroll", updateHeader, { passive: true });
-  }
-  window.addEventListener("resize", updateHeader, { passive: true });
 
   const menuBtn = document.querySelector(".mobile-menu-btn");
   const drawer = document.querySelector(".mobile-drawer");
@@ -87,72 +60,92 @@
   if (heroWrapper && heroCanvas) {
     const ctx = heroCanvas.getContext("2d", { alpha: false });
     const frameCount = 75;
-    const bitmaps = new Array(frameCount).fill(null);
-    const images = new Array(frameCount).fill(null);
+    const frames = new Array(frameCount).fill(null);
     let drawnIndex = -1;
+    let scrollableHeight = Math.max(1, heroWrapper.offsetHeight - window.innerHeight);
+    let rafPending = false;
 
-    // Match native 1280x720 frame dimensions; CSS object-fit: cover scales on GPU
+    // Native frame dimensions; CSS object-fit: cover scales on GPU
     heroCanvas.width = 1280;
     heroCanvas.height = 720;
 
     function drawFrame(index) {
       const idx = Math.max(0, Math.min(frameCount - 1, index));
       if (idx === drawnIndex) return;
-      const source = bitmaps[idx] || images[idx];
+      const source = frames[idx];
       if (!source) return;
-      if (!bitmaps[idx] && (!source.complete || source.naturalWidth === 0)) return;
       drawnIndex = idx;
       ctx.drawImage(source, 0, 0, 1280, 720);
     }
 
-    function loadFrame(i) {
-      const img = new Image();
-      img.decoding = "async";
-      const src =
-        i === 0
-          ? "assets/images/hero-fallback.jpg"
-          : `assets/images/hero-seq/frame-${String(i).padStart(2, "0")}.jpg`;
-      img.src = src;
-      images[i] = img;
+    function loadSingleFrame(i) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.src =
+          i === 0
+            ? "assets/images/hero-fallback.jpg"
+            : `assets/images/hero-seq/frame-${String(i).padStart(2, "0")}.jpg`;
 
-      img.onload = () => {
-        if (i === 0) drawFrame(0);
-        if (typeof createImageBitmap === "function") {
-          createImageBitmap(img)
-            .then((bmp) => {
-              bitmaps[i] = bmp;
-              if (i === drawnIndex) {
-                drawnIndex = -1;
-                drawFrame(i);
-              }
-            })
-            .catch(() => {});
-        } else if (img.decode) {
-          img.decode().catch(() => {});
+        img.onload = () => {
+          if (typeof createImageBitmap === "function") {
+            createImageBitmap(img)
+              .then((bmp) => {
+                frames[i] = bmp;
+                if (i === 0 && drawnIndex === -1) drawFrame(0);
+                resolve();
+              })
+              .catch(() => {
+                frames[i] = img;
+                if (i === 0 && drawnIndex === -1) drawFrame(0);
+                resolve();
+              });
+          } else {
+            frames[i] = img;
+            if (i === 0 && drawnIndex === -1) drawFrame(0);
+            resolve();
+          }
+        };
+        img.onerror = () => resolve();
+      });
+    }
+
+    // Load frame 0 immediately, then preload remaining 74 frames in small batches of 4
+    loadSingleFrame(0).then(async () => {
+      const batchSize = 4;
+      for (let start = 1; start < frameCount; start += batchSize) {
+        const batch = [];
+        for (let i = start; i < Math.min(frameCount, start + batchSize); i++) {
+          batch.push(loadSingleFrame(i));
         }
-      };
+        await Promise.all(batch);
+      }
+    });
+
+    function onScroll() {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        updateHeader();
+        const progress = Math.min(1, Math.max(0, window.scrollY / scrollableHeight));
+        const targetIndex = Math.round(progress * (frameCount - 1));
+        drawFrame(targetIndex);
+      });
     }
 
-    // Load frame 0 first, then stagger/preload remaining frames
-    loadFrame(0);
-    for (let i = 1; i < frameCount; i++) {
-      loadFrame(i);
-    }
-
-    function updateHeroFrame() {
-      const rect = heroWrapper.getBoundingClientRect();
-      const scrollable = heroWrapper.offsetHeight - window.innerHeight;
-      if (scrollable <= 0) return;
-      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-      const targetIndex = Math.round(progress * (frameCount - 1));
-      drawFrame(targetIndex);
-    }
-
-    if (hasGSAP) {
-      gsap.ticker.add(updateHeroFrame);
-    } else {
-      window.addEventListener("scroll", updateHeroFrame, { passive: true });
-    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener(
+      "resize",
+      () => {
+        scrollableHeight = Math.max(1, heroWrapper.offsetHeight - window.innerHeight);
+        computeHeaderThreshold();
+        updateHeader();
+      },
+      { passive: true }
+    );
+  } else {
+    window.addEventListener("scroll", updateHeader, { passive: true });
   }
 
   // 3. GSAP Scroll-Reveal Headings & Parallax Effects
@@ -197,7 +190,7 @@
             trigger: img.parentElement || img,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.6,
+            scrub: 0.5,
           },
         }
       );
@@ -216,7 +209,7 @@
             trigger: row,
             start: "top 92%",
             end: "center 52%",
-            scrub: 0.5,
+            scrub: 0.4,
           },
         }
       );
