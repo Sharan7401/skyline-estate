@@ -70,11 +70,11 @@
       if (state.prices.size === 0) return true;
       const n = p.priceNum;
       for (const range of state.prices) {
-        if (range === "under-500k" && n < 500000) return true;
-        if (range === "500k-1m" && n >= 500000 && n < 1000000) return true;
-        if (range === "1m-2m" && n >= 1000000 && n < 2000000) return true;
-        if (range === "2m-5m" && n >= 2000000 && n < 5000000) return true;
-        if (range === "5m-plus" && n >= 5000000) return true;
+        if (range === "under-1.5m" && n < 1500000) return true;
+        if (range === "1.5m-3m" && n >= 1500000 && n < 3000000) return true;
+        if (range === "3m-5m" && n >= 3000000 && n < 5000000) return true;
+        if (range === "5m-10m" && n >= 5000000 && n < 10000000) return true;
+        if (range === "10m-plus" && n >= 10000000) return true;
       }
       return false;
     }
@@ -172,11 +172,11 @@
   // 2. Property Detail Page
   if (isDetailPage) {
     const params = new URLSearchParams(window.location.search);
-    const slug = params.get("slug") || "franklin-street";
+    const slug = params.get("slug") || "marina-vista-residences";
     const prop = properties.find((p) => p.slug === slug) || properties[0];
     const imgPrefix = "../../assets/images/properties/";
 
-    document.title = `${prop.title} (${prop.address}) | Skyline Properties`;
+    document.title = `${prop.title} (${prop.address}) | Property Digest`;
     const setText = (id, val) => {
       const el = document.getElementById(id);
       if (el) el.textContent = val;
@@ -257,12 +257,12 @@
 
     // Property Details Table
     const detailsRows = [
-      ["Property ID", prop.id],
-      ["Year Built", prop.yearBuilt],
-      ["Heating & Cooling", prop.hvac],
+      ["Reference ID", prop.id],
+      ["Developer / Timeline", prop.yearBuilt],
+      ["Cooling & HVAC", prop.hvac],
       ["Laundry", prop.laundry],
       ["Pets", prop.pets],
-      ["Common Charges", prop.charges],
+      ["Yield / Notes", prop.charges],
     ];
     const detailsEl = document.getElementById("pd-details-table");
     if (detailsEl) {

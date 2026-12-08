@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Property Detail | Skyline Properties</title>
+  <title>Asset Brief | Property Digest</title>
   <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
   <link rel="stylesheet" href="../../css/fonts.css" />
   <link rel="stylesheet" href="../../css/styles.css" />
@@ -11,16 +11,19 @@
 <body data-page="property-detail">
   <header class="site-header is-solid">
     <div class="header-inner">
-      <a href="../../" class="brand-wordmark" aria-label="Skyline home">skyline</a>
+      <a href="../../" class="brand-lockup" aria-label="Property Digest home">
+        <img src="../../assets/images/pd-logo.png" alt="Property Digest logo" class="brand-logo-img" />
+        <span class="brand-wordmark">Property Digest</span>
+      </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="../../#tower">The tower</a>
-        <a href="../../residences/">Residences</a>
+        <a href="../../#tower">Intelligence</a>
+        <a href="../../residences/">Districts</a>
         <a href="../" class="active">Properties</a>
-        <a href="../../#amenities">Amenities</a>
-        <a href="../../#location">Location</a>
+        <a href="../../#amenities">Engines</a>
+        <a href="../../#location">UAE Coverage</a>
       </nav>
       <div class="header-actions">
-        <a href="../../contact/" class="btn btn-light">Schedule a viewing</a>
+        <a href="../../contact/" class="btn btn-light">Book consultation</a>
         <button class="mobile-menu-btn" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
@@ -29,12 +32,12 @@
   </header>
 
   <div class="mobile-drawer" aria-label="Mobile navigation">
-    <a href="../../#tower">The tower</a>
-    <a href="../../residences/">Residences</a>
+    <a href="../../#tower">Intelligence</a>
+    <a href="../../residences/">Districts</a>
     <a href="../">Properties</a>
-    <a href="../../#amenities">Amenities</a>
-    <a href="../../#location">Location</a>
-    <a href="../../contact/">Schedule a viewing</a>
+    <a href="../../#amenities">Engines</a>
+    <a href="../../#location">UAE Coverage</a>
+    <a href="../../contact/">Book consultation</a>
   </div>
 
   <main id="top">
@@ -45,10 +48,10 @@
         <div class="pd-header">
           <div>
             <div class="eyebrow" id="pd-status" style="margin-bottom: 12px;">For Sale</div>
-            <h1 class="h2-display" id="pd-title" style="margin-bottom: 8px;">Franklin Street</h1>
-            <div class="lead" id="pd-address">112 Franklin St, Tribeca, New York, NY 10013</div>
+            <h1 class="h2-display" id="pd-title" style="margin-bottom: 8px;">Marina Vista Residences</h1>
+            <div class="lead" id="pd-address">Emaar Beachfront, Dubai Marina, Dubai, UAE</div>
           </div>
-          <div class="pd-price" id="pd-price">$1,895,000.00</div>
+          <div class="pd-price" id="pd-price">AED 2,750,000</div>
         </div>
 
         <!-- Interactive Photo Gallery -->
@@ -66,50 +69,51 @@
 
         <!-- Features Checklist -->
         <div class="pd-section-block">
-          <h2 class="h3-card">Features</h2>
+          <h2 class="h3-card">Key Highlights</h2>
           <div id="pd-features" class="pd-features-grid"></div>
         </div>
 
         <!-- Nearby Places -->
         <div class="pd-section-block">
-          <h2 class="h3-card">Nearby Places</h2>
+          <h2 class="h3-card">Nearby Landmarks &amp; Access</h2>
           <div id="pd-nearby" class="pd-nearby-grid"></div>
         </div>
 
         <!-- Floor Plan -->
         <div class="pd-section-block">
-          <h2 class="h3-card" style="margin-bottom: 24px;">Floor Plan</h2>
+          <h2 class="h3-card" style="margin-bottom: 24px;">Indicative Floor Plan</h2>
           <div class="plan-card" style="border: 1px solid var(--border-light); max-width: 720px;">
             <img src="../../assets/images/properties/floorplan-sample.png" alt="Indicative property floor plan" />
-            <div class="plan-note">Floor plans are indicative only. Dimensions may vary.</div>
+            <div class="plan-note">Floor plans are indicative only. Verify final DLD/Oqood dimensions prior to reservation.</div>
           </div>
         </div>
 
         <!-- Location Map -->
         <div class="pd-section-block">
-          <h2 class="h3-card" style="margin-bottom: 24px;">Location</h2>
+          <h2 class="h3-card" style="margin-bottom: 24px;">Location Context</h2>
           <div class="map-container">
-            <img src="../../assets/images/location-map.png" alt="Property neighborhood map" />
-            <div class="map-pin-skyline" id="pd-map-pin">Franklin Street</div>
+            <img src="../../assets/images/location-map.png" alt="Dubai neighborhood map" />
+            <div class="map-pin-skyline" id="pd-map-pin">Marina Vista Residences</div>
           </div>
         </div>
 
-        <!-- Property Details Table & Local Specialist -->
+        <!-- Property Details Table & Advisory Lead -->
         <div class="pd-section-block">
           <div class="pd-details-specialist">
             <div>
-              <h2 class="h3-card" style="margin-bottom: 20px;">Property Details</h2>
+              <h2 class="h3-card" style="margin-bottom: 20px;">Asset Summary</h2>
               <div id="pd-details-table" class="floor-spec-table"></div>
             </div>
             <div>
-              <h2 class="h3-card" style="margin-bottom: 20px;">Local Specialist</h2>
+              <h2 class="h3-card" style="margin-bottom: 20px;">Research &amp; Advisory Lead</h2>
               <div class="pd-specialist-card">
-                <img src="../../assets/images/properties/specialist-lucas.jpg" alt="Lucas Ferreira" />
+                <img src="../../assets/images/properties/specialist-lucas.jpg" alt="Marius Bogdan Pislariu" />
                 <div>
-                  <div style="font-size: 20px; font-weight: 500; margin-bottom: 6px;">Lucas Ferreira</div>
-                  <div style="font-size: 14px; color: var(--text-muted-light); margin-bottom: 4px;"><a href="mailto:viewings@skylineresidences.com">viewings@skylineresidences.com</a></div>
-                  <div style="font-size: 14px; color: var(--text-muted-light); margin-bottom: 18px;"><a href="tel:+13055550142">+1 305 555 0142</a></div>
-                  <a href="../../contact/" class="btn btn-outline-light">Book A Viewing</a>
+                  <div style="font-size: 20px; font-weight: 500; margin-bottom: 4px;">Marius Bogdan Pislariu</div>
+                  <div style="font-size: 13px; color: var(--text-muted-light); margin-bottom: 10px;">Founder, Property Digest · Couture Private Estates</div>
+                  <div style="font-size: 14px; color: var(--text-muted-light); margin-bottom: 4px;"><a href="mailto:hello@propertydigest.ae">hello@propertydigest.ae</a></div>
+                  <div style="font-size: 14px; color: var(--text-muted-light); margin-bottom: 18px;"><a href="https://wa.me/971508768045" target="_blank" rel="noopener">+971 50 876 8045</a></div>
+                  <a href="../../contact/" class="btn btn-outline-light">Book Consultation</a>
                 </div>
               </div>
             </div>
@@ -119,7 +123,7 @@
         <!-- More Homes Worth Discovering -->
         <div class="pd-section-block">
           <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; margin-bottom: 32px;">
-            <h2 class="h3-card">More Homes Worth Discovering</h2>
+            <h2 class="h3-card">More UAE Opportunities</h2>
             <a href="../" class="btn btn-outline-light">Explore All Properties</a>
           </div>
           <div id="pd-related" class="prop-grid"></div>
@@ -131,39 +135,42 @@
   <footer class="site-footer">
     <div class="footer-banner" style="background-image: url('../../assets/images/footer-pool.jpg');">
       <div class="footer-banner-inner">
-        <div class="eyebrow" style="justify-content: center;">Skyline Residences</div>
-        <h2 class="footer-banner-title">Fifty two floors above the quiet end of the bay</h2>
+        <div class="eyebrow" style="justify-content: center;">Property Digest</div>
+        <h2 class="footer-banner-title">We don’t sell real estate, we decode it</h2>
         <a href="#top" class="btn btn-outline-dark">Back to the top</a>
       </div>
     </div>
     <div class="container footer-main">
       <div class="footer-top-row">
         <div>
-          <div class="brand-wordmark" style="margin-bottom: 10px;">skyline</div>
-          <div style="font-size: 14px; color: var(--text-muted-dark);">1200 Brickell Bay Drive, Miami</div>
+          <a href="../../" class="brand-lockup" style="margin-bottom: 10px;">
+            <img src="../../assets/images/pd-logo.png" alt="Property Digest" class="brand-logo-img" />
+            <span class="brand-wordmark">Property Digest</span>
+          </a>
+          <div style="font-size: 14px; color: var(--text-muted-light);">Dubai Real Estate Market Intelligence · UAE</div>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="../../#tower">The tower</a>
-          <a href="../../residences/">Residences</a>
+          <a href="../../#tower">Intelligence</a>
+          <a href="../../residences/">Districts</a>
           <a href="../">Properties</a>
-          <a href="../../#floors">Floors</a>
-          <a href="../../#amenities">Amenities</a>
-          <a href="../../#location">Location</a>
-          <a href="../../contact/">Viewing</a>
+          <a href="../../#floors">Asset Tiers</a>
+          <a href="../../#amenities">Engines</a>
+          <a href="../../#location">UAE Coverage</a>
+          <a href="../../contact/">Consultation</a>
         </nav>
         <div class="footer-contact">
-          <a href="tel:+13055550142">+1 305 555 0142</a>
-          <a href="mailto:viewings@skylineresidences.com">viewings@skylineresidences.com</a>
+          <a href="https://wa.me/971508768045" target="_blank" rel="noopener">+971 50 876 8045</a>
+          <a href="mailto:hello@propertydigest.ae">hello@propertydigest.ae</a>
         </div>
       </div>
-      <div class="footer-watermark" aria-hidden="true">skyline</div>
+      <div class="footer-watermark" aria-hidden="true">property digest</div>
       <div class="footer-bottom">
-        <div>© 2026 Skyline Residences. Renderings and plans are indicative only.</div>
+        <div>© 2026 Property Digest. Market intelligence only; not a brokerage. Advisory by Couture Private Estates.</div>
         <div class="footer-legal-links">
           <a href="../../privacy/">Privacy</a>
           <a href="../../terms/">Terms</a>
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.instagram.com/billionaires.broker" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/mariusbogdanpislariu" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
     </div>

@@ -312,47 +312,47 @@
     });
   }
 
-  // 4. Residences Selector
+  // 4. District Yield Profiles Selector
   const residencesData = {
     bay: {
-      name: "Bay Residence",
+      name: "Downtown Dubai",
       plan: "assets/images/plan-bay.jpg",
       interior: "assets/images/interior-bay.jpg",
-      bedrooms: "1 bedroom",
-      bathrooms: "1.5 baths",
-      interiorArea: "990 sq ft",
-      terrace: "210 sq ft",
-      price: "From $1.4M",
+      bedrooms: "5.5 – 6.0%",
+      bathrooms: "4.8 – 5.2%",
+      interiorArea: "Prime Stability",
+      terrace: "Emaar / Meraas",
+      price: "From AED 3.2M",
     },
     corner: {
-      name: "Corner Residence",
+      name: "Business Bay",
       plan: "assets/images/plan-corner.jpg",
       interior: "assets/images/interior-corner.jpg",
-      bedrooms: "2 bedrooms",
-      bathrooms: "2.5 baths",
-      interiorArea: "1,590 sq ft",
-      terrace: "340 sq ft",
-      price: "From $2.3M",
+      bedrooms: "6.0 – 7.0%",
+      bathrooms: "5.2 – 6.0%",
+      interiorArea: "Central Yields",
+      terrace: "DAMAC / Omniyat",
+      price: "From AED 1.65M",
     },
     sky: {
-      name: "Sky Residence",
+      name: "Jumeirah Village Circle",
       plan: "assets/images/plan-sky.jpg",
       interior: "assets/images/interior-sky.jpg",
-      bedrooms: "3 bedrooms",
-      bathrooms: "3.5 baths",
-      interiorArea: "2,540 sq ft",
-      terrace: "520 sq ft",
-      price: "From $4.1M",
+      bedrooms: "7.0 – 8.0%",
+      bathrooms: "6.1 – 6.8%",
+      interiorArea: "High-Yield Entry",
+      terrace: "Ellington / Binghatti",
+      price: "From AED 980K",
     },
     penthouse: {
-      name: "Penthouse",
+      name: "Palm Jumeirah",
       plan: "assets/images/plan-penthouse.jpg",
       interior: "assets/images/interior-penthouse.jpg",
-      bedrooms: "4 bedrooms",
-      bathrooms: "5 baths",
-      interiorArea: "5,510 sq ft",
-      terrace: "1,850 sq ft",
-      price: "On request",
+      bedrooms: "4.5 – 5.5%",
+      bathrooms: "3.9 – 4.6%",
+      interiorArea: "Luxury Scarcity",
+      terrace: "Nakheel / Select",
+      price: "From AED 8.5M",
     },
   };
 
@@ -383,8 +383,8 @@
     setText("res-spec-price", data.price);
     const mailBtn = document.getElementById("res-request-plan");
     if (mailBtn) {
-      mailBtn.href = `mailto:viewings@skylineresidences.com?subject=${encodeURIComponent(
-        `Floor plan request: ${data.name}`
+      mailBtn.href = `mailto:hello@propertydigest.ae?subject=${encodeURIComponent(
+        `District Report Request: ${data.name}`
       )}`;
     }
   }
@@ -400,51 +400,51 @@
     }
   }
 
-  // 5. Floor Band Selector
+  // 5. Asset Tier Band Selector
   const floorData = {
     penthouse: {
-      eyebrow: "Floors 49 to 52",
-      title: "The penthouse floors",
-      availNum: "2",
-      availText: "of 4 homes available today",
-      residence: "Penthouse, 4 bedrooms",
-      perFloor: "1",
-      interior: "5,510 to 6,200 sq ft",
-      views: "All four sides",
-      price: "On request",
+      eyebrow: "Palm Jumeirah & Coastal Villas",
+      title: "Luxury Scarcity",
+      availNum: "5.2%",
+      availText: "benchmark gross yield (4.4% net)",
+      residence: "Palm Crescent & Signature Villas",
+      perFloor: "Nakheel / Aldar",
+      interior: "Ready / Q2 2028",
+      views: "Limited coastal supply & global demand",
+      price: "From AED 8,500,000",
     },
     sky: {
-      eyebrow: "Floors 35 to 48",
-      title: "The sky floors",
-      availNum: "5",
-      availText: "of 28 homes available today",
-      residence: "Sky Residence, 3 bedrooms",
-      perFloor: "2",
-      interior: "2,540 to 2,700 sq ft",
-      views: "Bay and skyline",
-      price: "From $4.1M",
+      eyebrow: "Dubai Marina & Creek Harbour",
+      title: "Prime Waterfront",
+      availNum: "6.5%",
+      availText: "benchmark gross yield (5.6% net)",
+      residence: "Marina Vista, Dubai Marina",
+      perFloor: "Emaar Properties",
+      interior: "Ready / Q4 2027",
+      views: "Waterfront scarcity & short-stay liquidity",
+      price: "AED 2,750,000",
     },
     corner: {
-      eyebrow: "Floors 21 to 34",
-      title: "The corner floors",
-      availNum: "9",
-      availText: "of 28 homes available today",
-      residence: "Corner Residence, 2 bedrooms",
-      perFloor: "2",
-      interior: "1,590 to 1,680 sq ft",
-      views: "South east corner",
-      price: "From $2.3M",
+      eyebrow: "Yas Island & Emerging Waterfront",
+      title: "Growth-Driven",
+      availNum: "6.5%",
+      availText: "benchmark gross yield (5.8% net)",
+      residence: "The Bay 2, Yas Island",
+      perFloor: "Aldar / Baraka",
+      interior: "Q4 2027",
+      views: "Capital appreciation & destination demand",
+      price: "AED 3,100,000",
     },
     bay: {
-      eyebrow: "Floors 6 to 20",
-      title: "The bay floors",
-      availNum: "12",
-      availText: "of 48 homes available today",
-      residence: "Bay Residence, 1 bedroom",
-      perFloor: "3",
-      interior: "990 to 1,040 sq ft",
-      views: "East, over the bay",
-      price: "From $1.4M",
+      eyebrow: "Jumeirah Village Circle & MBR City",
+      title: "High-Yield Entry",
+      availNum: "8.0%",
+      availText: "benchmark gross yield (6.8% net)",
+      residence: "JVC Central Residences",
+      perFloor: "Sobha / Ellington",
+      interior: "Q1 2027",
+      views: "Accessible entry & high tenant absorption",
+      price: "AED 980,000",
     },
   };
 
