@@ -312,178 +312,165 @@
     });
   }
 
-  // 4. District Yield Profiles Selector
-  const residencesData = {
-    bay: {
-      name: "Downtown Dubai",
-      plan: "assets/images/plan-bay.jpg",
-      interior: "assets/images/interior-bay.jpg",
-      bedrooms: "5.5 – 6.0%",
-      bathrooms: "4.8 – 5.2%",
-      interiorArea: "Prime Stability",
-      terrace: "Emaar / Meraas",
-      price: "From AED 3.2M",
-    },
-    corner: {
-      name: "Business Bay",
-      plan: "assets/images/plan-corner.jpg",
-      interior: "assets/images/interior-corner.jpg",
-      bedrooms: "6.0 – 7.0%",
-      bathrooms: "5.2 – 6.0%",
-      interiorArea: "Central Yields",
-      terrace: "DAMAC / Omniyat",
-      price: "From AED 1.65M",
-    },
-    sky: {
-      name: "Jumeirah Village Circle",
-      plan: "assets/images/plan-sky.jpg",
-      interior: "assets/images/interior-sky.jpg",
-      bedrooms: "7.0 – 8.0%",
-      bathrooms: "6.1 – 6.8%",
-      interiorArea: "High-Yield Entry",
-      terrace: "Ellington / Binghatti",
-      price: "From AED 980K",
-    },
-    penthouse: {
-      name: "Palm Jumeirah",
-      plan: "assets/images/plan-penthouse.jpg",
-      interior: "assets/images/interior-penthouse.jpg",
-      bedrooms: "4.5 – 5.5%",
-      bathrooms: "3.9 – 4.6%",
-      interiorArea: "Luxury Scarcity",
-      terrace: "Nakheel / Select",
-      price: "From AED 8.5M",
-    },
-  };
-
-  const resTabs = document.querySelectorAll("[data-residence-tab]");
-  function selectResidence(key, animate = true) {
-    const data = residencesData[key];
-    if (!data) return;
-    resTabs.forEach((t) => t.classList.toggle("is-active", t.dataset.residenceTab === key));
-    const planImg = document.getElementById("res-plan-img");
-    const interiorImg = document.getElementById("res-interior-img");
-    if (planImg) planImg.src = data.plan;
-    if (interiorImg) interiorImg.src = data.interior;
-    if (animate && hasGSAP) {
-      gsap.fromTo(
-        ".residence-showcase, .specs-grid",
-        { opacity: 0.45 },
-        { opacity: 1, duration: 0.4, ease: "power2.out" }
-      );
-    }
-    const setText = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val;
-    };
-    setText("res-spec-bed", data.bedrooms);
-    setText("res-spec-bath", data.bathrooms);
-    setText("res-spec-int", data.interiorArea);
-    setText("res-spec-ter", data.terrace);
-    setText("res-spec-price", data.price);
-    const mailBtn = document.getElementById("res-request-plan");
-    if (mailBtn) {
-      mailBtn.href = `mailto:hello@propertydigest.ae?subject=${encodeURIComponent(
-        `District Report Request: ${data.name}`
-      )}`;
-    }
-  }
-
-  if (resTabs.length > 0) {
-    resTabs.forEach((tab) => {
-      tab.addEventListener("click", () => selectResidence(tab.dataset.residenceTab, true));
-    });
-    const params = new URLSearchParams(window.location.search);
-    const initialRes = params.get("residence");
-    if (initialRes && residencesData[initialRes]) {
-      selectResidence(initialRes, false);
-    }
-  }
-
-  // 5. Asset Tier Band Selector
-  const floorData = {
-    penthouse: {
-      eyebrow: "Palm Jumeirah & Coastal Villas",
-      title: "Luxury Scarcity",
-      availNum: "5.2%",
-      availText: "benchmark gross yield (4.4% net)",
-      residence: "Palm Crescent & Signature Villas",
-      perFloor: "Nakheel / Aldar",
-      interior: "Ready / Q2 2028",
-      views: "Limited coastal supply & global demand",
-      price: "From AED 8,500,000",
-    },
-    sky: {
-      eyebrow: "Dubai Marina & Creek Harbour",
-      title: "Prime Waterfront",
-      availNum: "6.5%",
-      availText: "benchmark gross yield (5.6% net)",
-      residence: "Marina Vista, Dubai Marina",
-      perFloor: "Emaar Properties",
-      interior: "Ready / Q4 2027",
-      views: "Waterfront scarcity & short-stay liquidity",
-      price: "AED 2,750,000",
-    },
-    corner: {
-      eyebrow: "Yas Island & Emerging Waterfront",
-      title: "Growth-Driven",
-      availNum: "6.5%",
-      availText: "benchmark gross yield (5.8% net)",
-      residence: "The Bay 2, Yas Island",
-      perFloor: "Aldar / Baraka",
-      interior: "Q4 2027",
-      views: "Capital appreciation & destination demand",
+  // 4. Side-by-Side Project Comparison (#compare)
+  const compareProjects = {
+    bay2: {
+      name: "The Bay 2, Yas Island",
+      tag: "Growth-Driven Asset",
+      location: "Yas Island, Abu Dhabi",
       price: "AED 3,100,000",
+      priceNum: 3100000,
+      sqft: "AED 1,500",
+      sqftNum: 1500,
+      gross: "6.5%",
+      grossNum: 6.5,
+      net: "5.8%",
+      handover: "Q4 2027",
+      note: "Higher activity · event-driven upside",
     },
-    bay: {
-      eyebrow: "Jumeirah Village Circle & MBR City",
-      title: "High-Yield Entry",
-      availNum: "8.0%",
-      availText: "benchmark gross yield (6.8% net)",
-      residence: "JVC Central Residences",
-      perFloor: "Sobha / Ellington",
-      interior: "Q1 2027",
-      views: "Accessible entry & high tenant absorption",
+    anantara: {
+      name: "Anantara Sharjah Residences",
+      tag: "Branded Beachfront Asset",
+      location: "Al Riffa, Sharjah",
+      price: "AED 2,500,000",
+      priceNum: 2500000,
+      sqft: "AED 2,200",
+      sqftNum: 2200,
+      gross: "5.5%",
+      grossNum: 5.5,
+      net: "4.4%",
+      handover: "Q2 2028",
+      note: "Lower volatility · brand-backed demand",
+    },
+    marina: {
+      name: "Marina Vista, Dubai Marina",
+      tag: "Prime Waterfront",
+      location: "Dubai Marina",
+      price: "AED 2,750,000",
+      priceNum: 2750000,
+      sqft: "AED 2,050",
+      sqftNum: 2050,
+      gross: "6.5%",
+      grossNum: 6.5,
+      net: "5.6%",
+      handover: "Ready",
+      note: "Established demand · strong liquidity",
+    },
+    jvc: {
+      name: "JVC Central Residences",
+      tag: "High-Yield Emerging",
+      location: "Jumeirah Village Circle",
       price: "AED 980,000",
+      priceNum: 980000,
+      sqft: "AED 1,180",
+      sqftNum: 1180,
+      gross: "8.0%",
+      grossNum: 8.0,
+      net: "6.8%",
+      handover: "Q1 2027",
+      note: "Accessible entry · strong gross yield",
     },
   };
 
-  const floorBtns = document.querySelectorAll("[data-floor-band]");
-  function selectFloorBand(key) {
-    const d = floorData[key];
-    if (!d) return;
-    floorBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.floorBand === key));
-    const setText = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val;
-    };
-    setText("floor-eyebrow", d.eyebrow);
-    setText("floor-title", d.title);
-    setText("floor-avail-num", d.availNum);
-    setText("floor-avail-text", d.availText);
-    setText("floor-spec-res", d.residence);
-    setText("floor-spec-per", d.perFloor);
-    setText("floor-spec-int", d.interior);
-    setText("floor-spec-views", d.views);
-    setText("floor-spec-price", d.price);
-    if (hasGSAP) {
-      gsap.fromTo(
-        "#floor-title, .floor-availability, .floor-spec-table",
-        { opacity: 0.45 },
-        { opacity: 1, duration: 0.35, ease: "power2.out" }
-      );
+  const selA = document.getElementById("compare-select-a");
+  const selB = document.getElementById("compare-select-b");
+  const cardA = document.getElementById("compare-card-a");
+  const cardB = document.getElementById("compare-card-b");
+
+  function renderCompareCard(el, p) {
+    if (!el || !p) return;
+    el.innerHTML = `
+      <span class="compare-tag">${p.tag}</span>
+      <h3 class="compare-title">${p.name}</h3>
+      <div class="compare-loc">${p.location}</div>
+      <div class="floor-spec-table" style="margin-bottom: 0;">
+        <div class="floor-spec-row"><span class="floor-spec-key">Starting price</span><span class="floor-spec-val">${p.price}</span></div>
+        <div class="floor-spec-row"><span class="floor-spec-key">Price / sqft</span><span class="floor-spec-val">${p.sqft}</span></div>
+        <div class="floor-spec-row"><span class="floor-spec-key">Gross yield</span><span class="floor-spec-val">${p.gross}</span></div>
+        <div class="floor-spec-row"><span class="floor-spec-key">Net yield</span><span class="floor-spec-val">${p.net}</span></div>
+        <div class="floor-spec-row"><span class="floor-spec-key">Handover</span><span class="floor-spec-val">${p.handover}</span></div>
+      </div>
+      <div class="compare-note">${p.note}</div>
+    `;
+  }
+
+  function updateCompare() {
+    if (!selA || !selB) return;
+    const a = compareProjects[selA.value];
+    const b = compareProjects[selB.value];
+    Array.from(selA.options).forEach((o) => (o.disabled = o.value === selB.value));
+    Array.from(selB.options).forEach((o) => (o.disabled = o.value === selA.value));
+    renderCompareCard(cardA, a);
+    renderCompareCard(cardB, b);
+
+    if (a && b) {
+      const setT = (id, t) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t;
+      };
+      const setW = (id, pct) => {
+        const el = document.getElementById(id);
+        if (el) el.style.width = `${Math.max(12, Math.min(100, pct))}%`;
+      };
+      setT("glance-yield-a", a.gross);
+      setT("glance-yield-b", b.gross);
+      setW("bar-yield-a", (a.grossNum / 8.0) * 100);
+      setW("bar-yield-b", (b.grossNum / 8.0) * 100);
+
+      const maxSqft = Math.max(a.sqftNum, b.sqftNum);
+      setT("glance-sqft-a", a.sqft);
+      setT("glance-sqft-b", b.sqft);
+      setW("bar-sqft-a", (a.sqftNum / maxSqft) * 100);
+      setW("bar-sqft-b", (b.sqftNum / maxSqft) * 100);
+
+      const maxPrice = Math.max(a.priceNum, b.priceNum);
+      setT("glance-price-a", a.price);
+      setT("glance-price-b", b.price);
+      setW("bar-price-a", (a.priceNum / maxPrice) * 100);
+      setW("bar-price-b", (b.priceNum / maxPrice) * 100);
     }
   }
 
-  if (floorBtns.length > 0) {
-    floorBtns.forEach((btn) => {
-      btn.addEventListener("click", () => selectFloorBand(btn.dataset.floorBand));
-    });
-    const params = new URLSearchParams(window.location.search);
-    const initialZone = params.get("zone");
-    if (initialZone && floorData[initialZone]) {
-      selectFloorBand(initialZone);
-    }
+  if (selA && selB) {
+    selA.addEventListener("change", updateCompare);
+    selB.addEventListener("change", updateCompare);
+    updateCompare();
+  }
+
+  // 5. Interactive Rental Yield Calculator (#calculator)
+  const calcPrice = document.getElementById("calc-price");
+  const calcRent = document.getElementById("calc-rent");
+  const calcCosts = document.getElementById("calc-costs");
+
+  function updateCalculator() {
+    if (!calcPrice || !calcRent || !calcCosts) return;
+    const price = parseFloat(calcPrice.value) || 1500000;
+    const rent = parseFloat(calcRent.value) || 105000;
+    const costs = parseFloat(calcCosts.value) || 0;
+
+    const grossYield = (rent / price) * 100;
+    const netIncome = Math.max(0, rent - costs);
+    const netYield = (netIncome / price) * 100;
+    const payback = netIncome > 0 ? price / netIncome : 0;
+
+    const fmtAED = (n) => `AED ${Math.round(n).toLocaleString("en-US")}`;
+    const setT = (id, t) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = t;
+    };
+
+    setT("calc-price-val", fmtAED(price));
+    setT("calc-rent-val", fmtAED(rent));
+    setT("calc-costs-val", fmtAED(costs));
+    setT("calc-gross-out", `${grossYield.toFixed(2)}%`);
+    setT("calc-net-out", `${netYield.toFixed(2)}%`);
+    setT("calc-income-out", fmtAED(netIncome));
+    setT("calc-payback-out", payback > 0 ? `${payback.toFixed(1)} yrs` : "—");
+  }
+
+  if (calcPrice && calcRent && calcCosts) {
+    [calcPrice, calcRent, calcCosts].forEach((el) => el.addEventListener("input", updateCalculator));
+    updateCalculator();
   }
 
   // 6. Private Viewing Form

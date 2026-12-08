@@ -2090,6 +2090,316 @@ textarea.form-control {
   .prop-mega-menu {
     display: none;
   }
+}
+
+/* =========================================
+   PROPERTY DIGEST TOOLS & SECTIONS (WHITE)
+   ========================================= */
+.pd-stats-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.pd-press-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 36px;
+  padding: 24px 0;
+  margin-top: 40px;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  font-size: 13px;
+  color: var(--text-muted-light);
+}
+
+.pd-press-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-dark);
+}
+
+/* Compare Projects */
+.compare-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.compare-select-wrap label {
+  display: block;
+  font-size: 13px;
+  color: var(--text-muted-light);
+  margin-bottom: 8px;
+}
+
+.compare-select {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text-dark);
+  outline: none;
+}
+
+.compare-select:focus {
+  border-color: var(--text-dark);
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.compare-card {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 28px;
+}
+
+.compare-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  color: var(--text-dark);
+  margin-bottom: 14px;
+}
+
+.compare-title {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.compare-loc {
+  font-size: 14px;
+  color: var(--text-muted-light);
+  margin-bottom: 20px;
+}
+
+.compare-note {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--text-muted-light);
+}
+
+.glance-panel {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 28px;
+}
+
+.glance-heading {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text-muted-light);
+  margin-bottom: 20px;
+}
+
+.glance-row {
+  margin-bottom: 18px;
+}
+
+.glance-row:last-child {
+  margin-bottom: 0;
+}
+
+.glance-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.glance-bar-track {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  height: 8px;
+}
+
+.glance-bar-left,
+.glance-bar-right {
+  background-color: #e2e2df;
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+}
+
+.glance-bar-left {
+  justify-content: flex-end;
+}
+
+.glance-bar-fill {
+  height: 100%;
+  background-color: var(--text-dark);
+  transition: width 0.35s ease;
+}
+
+.glance-bar-fill.is-muted {
+  background-color: #7c7c79;
+}
+
+/* Rental Yield Calculator */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.calc-inputs {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 32px;
+}
+
+.calc-slider-group {
+  margin-bottom: 28px;
+}
+
+.calc-slider-group:last-child {
+  margin-bottom: 0;
+}
+
+.calc-slider-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.calc-slider-label {
+  font-size: 14px;
+  color: var(--text-muted-light);
+}
+
+.calc-slider-val {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.calc-range {
+  width: 100%;
+  accent-color: var(--text-dark);
+  cursor: pointer;
+}
+
+.calc-outputs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.calc-out-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+}
+
+.calc-out-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-muted-light);
+  margin-bottom: 10px;
+}
+
+.calc-out-val {
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--text-dark);
+}
+
+/* Market Differentiation & Guides */
+.diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.diff-card {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 32px;
+  background-color: var(--bg-light);
+}
+
+.diff-card.is-highlight {
+  background-color: #ffffff;
+  border-color: var(--text-dark);
+}
+
+.diff-list {
+  list-style: none;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.guide-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.guide-meta {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--text-muted-light);
+}
+
+@media (max-width: 960px) {
+  .pd-stats-4,
+  .compare-controls,
+  .compare-grid,
+  .calc-grid,
+  .diff-grid,
+  .guides-grid {
+    grid-template-columns: 1fr;
+  }
+}
   .prop-filters-cols,
   .prop-grid,
   .pd-specs-grid,
