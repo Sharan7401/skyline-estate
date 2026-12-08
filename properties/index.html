@@ -45,31 +45,43 @@
         <h1 class="h2-display" style="margin-bottom: 16px;">Properties</h1>
         <p class="lead" style="max-width: 640px; margin-bottom: 44px;">Search and filter curated residences, townhouses, villas, and commercial spaces by location, price range, bedrooms, and neighborhood.</p>
 
-        <!-- Custom Filters Panel -->
-        <div class="prop-filters-card">
-          <div class="prop-search-row">
-            <div class="prop-search-input-wrap">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input id="prop-search" class="prop-search-input" type="search" placeholder="Street, area or postcode" aria-label="Search properties by street, area or postcode" />
+        <!-- Left Sidebar Filters + Right 2-Column Property Grid -->
+        <div class="prop-layout">
+          <aside class="prop-filters-card" aria-label="Property filters">
+            <div class="prop-filters-header">
+              <div class="prop-filters-title">Custom Filters</div>
+              <button type="button" id="prop-reset-btn" style="font-size: 13px; color: var(--text-muted-light); text-decoration: underline;">Reset</button>
             </div>
-            <div class="prop-pill-group" role="group" aria-label="Listing status">
-              <button type="button" class="prop-pill is-active" data-filter-status="All">All</button>
-              <button type="button" class="prop-pill" data-filter-status="For Sale">For Sale</button>
-              <button type="button" class="prop-pill" data-filter-status="For Rent">For Rent</button>
-            </div>
-          </div>
 
-          <div class="prop-filters-cols">
-            <div>
+            <div class="prop-filter-block">
+              <div class="prop-filter-heading">Location</div>
+              <div class="prop-search-input-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="prop-search" class="prop-search-input" type="search" placeholder="Street, area or postcode" aria-label="Search properties by street, area or postcode" />
+              </div>
+            </div>
+
+            <div class="prop-filter-block">
+              <div class="prop-filter-heading">Status</div>
+              <div class="prop-pill-group" role="group" aria-label="Listing status">
+                <button type="button" class="prop-pill is-active" data-filter-status="All">All</button>
+                <button type="button" class="prop-pill" data-filter-status="For Sale">For Sale</button>
+                <button type="button" class="prop-pill" data-filter-status="For Rent">For Rent</button>
+              </div>
+            </div>
+
+            <div class="prop-filter-block">
               <div class="prop-filter-heading">Bedrooms</div>
-              <div class="prop-pill-group" style="margin-bottom: 24px;" role="group" aria-label="Bedrooms">
+              <div class="prop-pill-group" role="group" aria-label="Bedrooms">
                 <button type="button" class="prop-pill is-active" data-filter-beds="0">Any</button>
                 <button type="button" class="prop-pill" data-filter-beds="1">1+</button>
                 <button type="button" class="prop-pill" data-filter-beds="2">2+</button>
                 <button type="button" class="prop-pill" data-filter-beds="3">3+</button>
                 <button type="button" class="prop-pill" data-filter-beds="4">4+</button>
               </div>
+            </div>
 
+            <div class="prop-filter-block">
               <div class="prop-filter-heading">Price Range</div>
               <div class="prop-check-list">
                 <label class="prop-check-item"><input type="checkbox" data-filter-price="under-500k" /> Under $500K</label>
@@ -80,7 +92,7 @@
               </div>
             </div>
 
-            <div>
+            <div class="prop-filter-block">
               <div class="prop-filter-heading">House Type</div>
               <div class="prop-check-list">
                 <label class="prop-check-item"><input type="checkbox" data-filter-type="House" /> House</label>
@@ -92,7 +104,7 @@
               </div>
             </div>
 
-            <div>
+            <div class="prop-filter-block">
               <div class="prop-filter-heading">Neighborhood</div>
               <div class="prop-check-list">
                 <label class="prop-check-item"><input type="checkbox" data-filter-hood="Park Slope" /> Park Slope</label>
@@ -105,20 +117,21 @@
                 <label class="prop-check-item"><input type="checkbox" data-filter-hood="Dumbo" /> Dumbo</label>
               </div>
             </div>
+          </aside>
+
+          <div>
+            <div class="prop-results-bar">
+              <span id="prop-results-count">12 properties shown</span>
+            </div>
+
+            <div id="prop-grid" class="prop-grid"></div>
+
+            <div id="prop-empty" class="prop-empty">
+              <h2 class="h3-card" style="margin-bottom: 10px;">No properties found</h2>
+              <p class="lead" style="margin-bottom: 24px;">We couldn’t find any properties matching your search. Try adjusting your filters to discover more.</p>
+              <button type="button" id="prop-empty-reset" class="btn btn-outline-light">Clear all filters</button>
+            </div>
           </div>
-        </div>
-
-        <div class="prop-results-bar">
-          <span id="prop-results-count">12 properties shown</span>
-          <button type="button" id="prop-reset-btn" class="btn btn-outline-light" style="padding: 8px 14px; font-size: 13px;">Reset filters</button>
-        </div>
-
-        <div id="prop-grid" class="prop-grid"></div>
-
-        <div id="prop-empty" class="prop-empty">
-          <h2 class="h3-card" style="margin-bottom: 10px;">No properties found</h2>
-          <p class="lead" style="margin-bottom: 24px;">We couldn’t find any properties matching your search. Try adjusting your filters to discover more.</p>
-          <button type="button" id="prop-empty-reset" class="btn btn-outline-light">Clear all filters</button>
         </div>
       </div>
     </section>

@@ -1515,28 +1515,48 @@ textarea.form-control {
 /* =========================================
    PROPERTIES LISTING & DETAIL (VEYORA FLOW)
    ========================================= */
+.prop-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
 .prop-filters-card {
+  position: sticky;
+  top: calc(var(--nav-height) + 24px);
   background-color: var(--surface-light);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-sm);
-  padding: 32px;
-  margin-bottom: 40px;
+  padding: 24px;
 }
 
-.prop-search-row {
+.prop-filters-header {
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  align-items: center;
   justify-content: space-between;
-  padding-bottom: 24px;
+  align-items: baseline;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
   border-bottom: 1px solid var(--border-light);
-  margin-bottom: 24px;
+}
+
+.prop-filters-title {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.prop-filter-block {
+  margin-bottom: 22px;
+}
+
+.prop-filter-block:last-child {
+  margin-bottom: 0;
 }
 
 .prop-search-input-wrap {
   position: relative;
-  flex: 1 1 320px;
+  width: 100%;
 }
 
 .prop-search-input-wrap svg {
@@ -1989,6 +2009,15 @@ textarea.form-control {
   font-size: 13px;
   color: var(--text-muted-light);
   margin-top: -6px;
+}
+
+@media (max-width: 1024px) {
+  .prop-layout {
+    grid-template-columns: 1fr;
+  }
+  .prop-filters-card {
+    position: static;
+  }
 }
 
 @media (max-width: 960px) {
