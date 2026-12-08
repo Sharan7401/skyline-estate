@@ -1,4 +1,50 @@
 (() => {
+  const hasGSAP = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
+  if (hasGSAP) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  // 0. Lenis Smooth Scroll synced with GSAP ScrollTrigger
+  let lenis = null;
+  if (typeof Lenis !== "undefined") {
+    lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+    });
+
+    if (hasGSAP) {
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+  }
+
+  // Smooth anchor links
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const id = anchor.getAttribute("href");
+      if (!id || id === "#") return;
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        if (lenis) {
+          lenis.scrollTo(target, { duration: 1.2 });
+        } else {
+          target.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    });
+  });
+
   // 1. Header Scroll State & Mobile Drawer
   const header = document.querySelector(".site-header");
   const heroWrapper = document.querySelector(".hero-wrapper");
@@ -18,7 +64,11 @@
     }
   }
   updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
+  if (lenis) {
+    lenis.on("scroll", updateHeader);
+  } else {
+    window.addEventListener("scroll", updateHeader, { passive: true });
+  }
   window.addEventListener("resize", updateHeader, { passive: true });
 
   const menuBtn = document.querySelector(".mobile-menu-btn");
@@ -38,17 +88,23 @@
     const ctx = heroCanvas.getContext("2d");
     const frameCount = 75;
     const frames = [];
-    let currentFrame = 0;
+    let drawnIndex = -1;
+    let targetProgress = 0;
+    let smoothProgress = 0;
 
     function resizeCanvas() {
       heroCanvas.width = heroCanvas.clientWidth * window.devicePixelRatio;
       heroCanvas.height = heroCanvas.clientHeight * window.devicePixelRatio;
-      drawFrame(currentFrame);
+      drawnIndex = -1;
+      drawFrame(Math.round(smoothProgress * (frameCount - 1)));
     }
 
     function drawFrame(index) {
-      const img = frames[index];
+      const idx = Math.max(0, Math.min(frameCount - 1, index));
+      if (idx === drawnIndex) return;
+      const img = frames[idx];
       if (!img || !img.complete || img.naturalWidth === 0) return;
+      drawnIndex = idx;
       const cw = heroCanvas.width;
       const ch = heroCanvas.height;
       const ir = img.naturalWidth / img.naturalHeight;
@@ -84,82 +140,119 @@
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
-    window.addEventListener(
-      "scroll",
-      () => {
-        const rect = heroWrapper.getBoundingClientRect();
-        const scrollable = heroWrapper.offsetHeight - window.innerHeight;
-        if (scrollable <= 0) return;
-        const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-        const targetFrame = Math.min(frameCount - 1, Math.floor(progress * (frameCount - 1)));
-        if (targetFrame !== currentFrame) {
-          currentFrame = targetFrame;
-          requestAnimationFrame(() => drawFrame(currentFrame));
+    function updateHeroProgress() {
+      const rect = heroWrapper.getBoundingClientRect();
+      const scrollable = heroWrapper.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      targetProgress = Math.min(1, Math.max(0, -rect.top / scrollable));
+    }
+
+    if (hasGSAP) {
+      gsap.ticker.add(() => {
+        updateHeroProgress();
+        smoothProgress += (targetProgress - smoothProgress) * 0.18;
+        if (Math.abs(targetProgress - smoothProgress) < 0.0005) {
+          smoothProgress = targetProgress;
         }
-      },
-      { passive: true }
-    );
+        drawFrame(Math.round(smoothProgress * (frameCount - 1)));
+      });
+    } else {
+      window.addEventListener(
+        "scroll",
+        () => {
+          updateHeroProgress();
+          drawFrame(Math.round(targetProgress * (frameCount - 1)));
+        },
+        { passive: true }
+      );
+    }
   }
 
-  // 2b. Scroll-driven image parallax scale & service row focus
-  const scaleImgs = document.querySelectorAll("[data-scroll-scale]");
-  const serviceRows = document.querySelectorAll(".service-row");
-
-  function updateScrollEffects() {
-    const vh = window.innerHeight;
-    scaleImgs.forEach((img) => {
-      const rect = img.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > vh) return;
-      const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
-      const maxScale = parseFloat(img.dataset.scrollScale) || 1.12;
-      const scale = maxScale - progress * (maxScale - 1);
-      img.style.transform = `scale(${scale.toFixed(4)})`;
-    });
-
-    serviceRows.forEach((row) => {
-      const rect = row.getBoundingClientRect();
-      const center = rect.top + rect.height / 2;
-      const dist = Math.abs(center - vh * 0.52);
-      const t = Math.min(1, Math.max(0, 1 - dist / (vh * 0.65)));
-      const opacity = 0.3 + t * 0.7;
-      const scale = 0.96 + t * 0.04;
-      row.style.opacity = opacity.toFixed(3);
-      row.style.transform = `scale(${scale.toFixed(4)})`;
-    });
-  }
-
-  if (scaleImgs.length > 0 || serviceRows.length > 0) {
-    updateScrollEffects();
-    window.addEventListener("scroll", () => requestAnimationFrame(updateScrollEffects), { passive: true });
-  }
-
-  // 3. Scroll-Reveal Headings
+  // 3. GSAP Scroll-Reveal Headings & Parallax Effects
   const revealHeadings = document.querySelectorAll("[data-reveal-heading]");
   revealHeadings.forEach((heading) => {
     const words = heading.textContent.trim().split(/\s+/);
-    heading.innerHTML = words
-      .map(
-        (w, i) =>
-          `<span class="reveal-word" style="transition-delay:${Math.min(i * 28, 420)}ms">${w}</span>`
-      )
-      .join(" ");
+    heading.innerHTML = words.map((w) => `<span class="reveal-word">${w}</span>`).join(" ");
+    const wordEls = heading.querySelectorAll(".reveal-word");
+
+    if (hasGSAP) {
+      gsap.fromTo(
+        wordEls,
+        { opacity: 0.12, filter: "blur(6px)", y: 8 },
+        {
+          opacity: 1,
+          filter: "blur(0px)",
+          y: 0,
+          duration: 0.85,
+          stagger: 0.032,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: heading,
+            start: "top 86%",
+            once: true,
+          },
+        }
+      );
+    }
   });
 
-  if (revealHeadings.length > 0 && "IntersectionObserver" in window) {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.25 }
-    );
-    revealHeadings.forEach((h) => obs.observe(h));
-  } else {
-    revealHeadings.forEach((h) => h.classList.add("is-visible"));
+  if (hasGSAP) {
+    // Parallax image scale-down on scroll
+    document.querySelectorAll("[data-scroll-scale]").forEach((img) => {
+      const maxScale = parseFloat(img.dataset.scrollScale) || 1.12;
+      gsap.fromTo(
+        img,
+        { scale: maxScale },
+        {
+          scale: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: img.parentElement || img,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        }
+      );
+    });
+
+    // Services rows focus animation
+    document.querySelectorAll(".service-row").forEach((row) => {
+      gsap.fromTo(
+        row,
+        { opacity: 0.28, scale: 0.96 },
+        {
+          opacity: 1,
+          scale: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: row,
+            start: "top 92%",
+            end: "center 52%",
+            scrub: 0.5,
+          },
+        }
+      );
+    });
+
+    // Subtle entrance on Voices photo & Design portrait
+    document.querySelectorAll(".voices-photo img, .design-portrait img").forEach((el) => {
+      gsap.fromTo(
+        el,
+        { y: 24, opacity: 0.85 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            once: true,
+          },
+        }
+      );
+    });
   }
 
   // 4. Residences Selector
@@ -173,7 +266,6 @@
       interiorArea: "990 sq ft",
       terrace: "210 sq ft",
       price: "From $1.4M",
-      detailUrl: "residences/bay-residence/",
     },
     corner: {
       name: "Corner Residence",
@@ -184,7 +276,6 @@
       interiorArea: "1,590 sq ft",
       terrace: "340 sq ft",
       price: "From $2.3M",
-      detailUrl: "residences/corner-residence/",
     },
     sky: {
       name: "Sky Residence",
@@ -195,7 +286,6 @@
       interiorArea: "2,540 sq ft",
       terrace: "520 sq ft",
       price: "From $4.1M",
-      detailUrl: "residences/sky-residence/",
     },
     penthouse: {
       name: "Penthouse",
@@ -206,12 +296,11 @@
       interiorArea: "5,510 sq ft",
       terrace: "1,850 sq ft",
       price: "On request",
-      detailUrl: "residences/penthouse/",
     },
   };
 
   const resTabs = document.querySelectorAll("[data-residence-tab]");
-  function selectResidence(key) {
+  function selectResidence(key, animate = true) {
     const data = residencesData[key];
     if (!data) return;
     resTabs.forEach((t) => t.classList.toggle("is-active", t.dataset.residenceTab === key));
@@ -219,6 +308,13 @@
     const interiorImg = document.getElementById("res-interior-img");
     if (planImg) planImg.src = data.plan;
     if (interiorImg) interiorImg.src = data.interior;
+    if (animate && hasGSAP) {
+      gsap.fromTo(
+        ".residence-showcase, .specs-grid",
+        { opacity: 0.45 },
+        { opacity: 1, duration: 0.4, ease: "power2.out" }
+      );
+    }
     const setText = (id, val) => {
       const el = document.getElementById(id);
       if (el) el.textContent = val;
@@ -238,12 +334,12 @@
 
   if (resTabs.length > 0) {
     resTabs.forEach((tab) => {
-      tab.addEventListener("click", () => selectResidence(tab.dataset.residenceTab));
+      tab.addEventListener("click", () => selectResidence(tab.dataset.residenceTab, true));
     });
     const params = new URLSearchParams(window.location.search);
     const initialRes = params.get("residence");
     if (initialRes && residencesData[initialRes]) {
-      selectResidence(initialRes);
+      selectResidence(initialRes, false);
     }
   }
 
@@ -313,6 +409,13 @@
     setText("floor-spec-int", d.interior);
     setText("floor-spec-views", d.views);
     setText("floor-spec-price", d.price);
+    if (hasGSAP) {
+      gsap.fromTo(
+        "#floor-title, .floor-availability, .floor-spec-table",
+        { opacity: 0.45 },
+        { opacity: 1, duration: 0.35, ease: "power2.out" }
+      );
+    }
   }
 
   if (floorBtns.length > 0) {
