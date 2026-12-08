@@ -8,9 +8,9 @@
   let lenis = null;
   if (typeof Lenis !== "undefined") {
     lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.12,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 1.15,
     });
 
     if (hasGSAP) {
@@ -85,86 +85,73 @@
   // 2. Hero Scroll Sequence (75 frames: 0 = dense cloud poster, 1..74 = cloud-parting + descent)
   const heroCanvas = document.getElementById("hero-sequence-canvas");
   if (heroWrapper && heroCanvas) {
-    const ctx = heroCanvas.getContext("2d");
+    const ctx = heroCanvas.getContext("2d", { alpha: false });
     const frameCount = 75;
-    const frames = [];
+    const bitmaps = new Array(frameCount).fill(null);
+    const images = new Array(frameCount).fill(null);
     let drawnIndex = -1;
-    let targetProgress = 0;
-    let smoothProgress = 0;
 
-    function resizeCanvas() {
-      heroCanvas.width = heroCanvas.clientWidth * window.devicePixelRatio;
-      heroCanvas.height = heroCanvas.clientHeight * window.devicePixelRatio;
-      drawnIndex = -1;
-      drawFrame(Math.round(smoothProgress * (frameCount - 1)));
-    }
+    // Match native 1280x720 frame dimensions; CSS object-fit: cover scales on GPU
+    heroCanvas.width = 1280;
+    heroCanvas.height = 720;
 
     function drawFrame(index) {
       const idx = Math.max(0, Math.min(frameCount - 1, index));
       if (idx === drawnIndex) return;
-      const img = frames[idx];
-      if (!img || !img.complete || img.naturalWidth === 0) return;
+      const source = bitmaps[idx] || images[idx];
+      if (!source) return;
+      if (!bitmaps[idx] && (!source.complete || source.naturalWidth === 0)) return;
       drawnIndex = idx;
-      const cw = heroCanvas.width;
-      const ch = heroCanvas.height;
-      const ir = img.naturalWidth / img.naturalHeight;
-      const cr = cw / ch;
-      let dw, dh, dx, dy;
-      if (cr > ir) {
-        dw = cw;
-        dh = cw / ir;
-        dx = 0;
-        dy = (ch - dh) / 2;
-      } else {
-        dh = ch;
-        dw = ch * ir;
-        dx = (cw - dw) / 2;
-        dy = 0;
-      }
-      ctx.clearRect(0, 0, cw, ch);
-      ctx.drawImage(img, dx, dy, dw, dh);
+      ctx.drawImage(source, 0, 0, 1280, 720);
     }
 
-    for (let i = 0; i < frameCount; i++) {
+    function loadFrame(i) {
       const img = new Image();
-      if (i === 0) {
-        img.src = "assets/images/hero-fallback.jpg";
-        img.onload = () => drawFrame(0);
-      } else {
-        const num = String(i).padStart(2, "0");
-        img.src = `assets/images/hero-seq/frame-${num}.jpg`;
-      }
-      frames.push(img);
+      img.decoding = "async";
+      const src =
+        i === 0
+          ? "assets/images/hero-fallback.jpg"
+          : `assets/images/hero-seq/frame-${String(i).padStart(2, "0")}.jpg`;
+      img.src = src;
+      images[i] = img;
+
+      img.onload = () => {
+        if (i === 0) drawFrame(0);
+        if (typeof createImageBitmap === "function") {
+          createImageBitmap(img)
+            .then((bmp) => {
+              bitmaps[i] = bmp;
+              if (i === drawnIndex) {
+                drawnIndex = -1;
+                drawFrame(i);
+              }
+            })
+            .catch(() => {});
+        } else if (img.decode) {
+          img.decode().catch(() => {});
+        }
+      };
     }
 
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
+    // Load frame 0 first, then stagger/preload remaining frames
+    loadFrame(0);
+    for (let i = 1; i < frameCount; i++) {
+      loadFrame(i);
+    }
 
-    function updateHeroProgress() {
+    function updateHeroFrame() {
       const rect = heroWrapper.getBoundingClientRect();
       const scrollable = heroWrapper.offsetHeight - window.innerHeight;
       if (scrollable <= 0) return;
-      targetProgress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      const targetIndex = Math.round(progress * (frameCount - 1));
+      drawFrame(targetIndex);
     }
 
     if (hasGSAP) {
-      gsap.ticker.add(() => {
-        updateHeroProgress();
-        smoothProgress += (targetProgress - smoothProgress) * 0.18;
-        if (Math.abs(targetProgress - smoothProgress) < 0.0005) {
-          smoothProgress = targetProgress;
-        }
-        drawFrame(Math.round(smoothProgress * (frameCount - 1)));
-      });
+      gsap.ticker.add(updateHeroFrame);
     } else {
-      window.addEventListener(
-        "scroll",
-        () => {
-          updateHeroProgress();
-          drawFrame(Math.round(targetProgress * (frameCount - 1)));
-        },
-        { passive: true }
-      );
+      window.addEventListener("scroll", updateHeroFrame, { passive: true });
     }
   }
 
