@@ -55,6 +55,83 @@
     });
   }
 
+  // 1b. Properties 3-Partition Header Mega-Dropdown
+  const propNavLink = Array.from(document.querySelectorAll(".nav-links a")).find(
+    (a) => a.textContent.trim().toLowerCase() === "properties"
+  );
+  if (header && propNavLink) {
+    const iconHref = document.querySelector('link[rel="icon"]')?.getAttribute("href") || "assets/images/favicon.png";
+    const rootPrefix = iconHref.replace("assets/images/favicon.png", "");
+
+    propNavLink.classList.add("nav-prop-trigger");
+    propNavLink.innerHTML = `Properties <svg class="nav-prop-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6"/></svg>`;
+
+    const megaMenu = document.createElement("div");
+    megaMenu.className = "prop-mega-menu";
+    megaMenu.setAttribute("aria-label", "Properties menu");
+    megaMenu.innerHTML = `
+      <div class="container">
+        <div class="prop-mega-grid">
+          <a href="${rootPrefix}properties/" class="prop-mega-card">
+            <div class="prop-mega-media">
+              <img src="${rootPrefix}assets/images/properties/nav-buy-rent.png" alt="Buy or rent a property" />
+            </div>
+            <div class="prop-mega-title">Buy or rent a property</div>
+            <div class="prop-mega-sub">Browse Every Listing</div>
+          </a>
+          <a href="${rootPrefix}contact/?intent=sell" class="prop-mega-card">
+            <div class="prop-mega-media">
+              <img src="${rootPrefix}assets/images/properties/nav-sell.png" alt="Sell your property" />
+            </div>
+            <div class="prop-mega-title">Sell your property</div>
+            <div class="prop-mega-sub">Valuation And Listing</div>
+          </a>
+          <a href="${rootPrefix}contact/?intent=maintain" class="prop-mega-card">
+            <div class="prop-mega-media">
+              <img src="${rootPrefix}assets/images/properties/nav-maintain.png" alt="Maintain your property" />
+            </div>
+            <div class="prop-mega-title">Maintain your property</div>
+            <div class="prop-mega-sub">Repairs And Upkeep</div>
+          </a>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(megaMenu);
+
+    let closeTimer = null;
+    function openMega() {
+      clearTimeout(closeTimer);
+      megaMenu.classList.add("is-open");
+      header.classList.add("has-prop-menu");
+    }
+    function scheduleClose() {
+      closeTimer = setTimeout(() => {
+        megaMenu.classList.remove("is-open");
+        header.classList.remove("has-prop-menu");
+      }, 140);
+    }
+
+    propNavLink.addEventListener("mouseenter", openMega);
+    propNavLink.addEventListener("mouseleave", scheduleClose);
+    megaMenu.addEventListener("mouseenter", openMega);
+    megaMenu.addEventListener("mouseleave", scheduleClose);
+
+    // Touch / click support: first tap opens dropdown if closed, second tap navigates
+    propNavLink.addEventListener("click", (e) => {
+      if (!megaMenu.classList.contains("is-open")) {
+        e.preventDefault();
+        openMega();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!megaMenu.contains(e.target) && !propNavLink.contains(e.target)) {
+        megaMenu.classList.remove("is-open");
+        header.classList.remove("has-prop-menu");
+      }
+    });
+  }
+
   // 2. Hero Scroll Sequence (75 frames: 0 = dense cloud poster, 1..74 = cloud-parting + descent)
   const heroCanvas = document.getElementById("hero-sequence-canvas");
   if (heroWrapper && heroCanvas) {
