@@ -1,11 +1,17 @@
 (() => {
   // 1. Header Scroll State & Mobile Drawer
   const header = document.querySelector(".site-header");
+  const heroWrapper = document.querySelector(".hero-wrapper");
   const isHome = document.body.dataset.page === "home";
 
   function updateHeader() {
     if (!header) return;
-    if (!isHome || window.scrollY > 40) {
+    if (!isHome || !heroWrapper) {
+      header.classList.add("is-solid");
+      return;
+    }
+    const rect = heroWrapper.getBoundingClientRect();
+    if (rect.bottom <= header.offsetHeight + 1) {
       header.classList.add("is-solid");
     } else {
       header.classList.remove("is-solid");
@@ -13,6 +19,7 @@
   }
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
+  window.addEventListener("resize", updateHeader, { passive: true });
 
   const menuBtn = document.querySelector(".mobile-menu-btn");
   const drawer = document.querySelector(".mobile-drawer");
@@ -26,7 +33,6 @@
   }
 
   // 2. Hero Scroll Sequence (75 frames: 0 = dense cloud poster, 1..74 = cloud-parting + descent)
-  const heroWrapper = document.querySelector(".hero-wrapper");
   const heroCanvas = document.getElementById("hero-sequence-canvas");
   if (heroWrapper && heroCanvas) {
     const ctx = heroCanvas.getContext("2d");
